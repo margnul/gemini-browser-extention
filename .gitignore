@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+*.crx
+*.pem
+
+# Test artifacts and temporary screenshots
+screenshots/
+tmp/
+temp/
+*.tmp
+page-*.png

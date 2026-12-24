@@ -1,0 +1,20 @@
+---
+description: Правила разработки и ограничения для браузерного расширения Gemini
+alwaysApply: true
+---
+
+# Gemini browser extension
+
+- Без сборщиков и сторонних библиотек: только ванильные JS/CSS в `extension/`.
+- JS не задаёт inline-стили ширины. Режим пишется только в `data-gemini-wide-mode` на `document.documentElement`.
+- В режиме `default` не менять нативные стили Gemini, кроме своей кнопки `#gemini-wide-mode-toggle`.
+- В селекторах не использовать `_ngcontent-*`, `_nghost-*`, `ng-tns-*` и другие временные Angular-хеши.
+- Не ломать нативный UI поля ввода: визуализатор микрофона, превью прикреплённых файлов, выбор модели, `cdk-overlay`.
+- Не повторять уже исправленные баги:
+  - `MutationObserver` пересобирал кнопку на каждом изменении DOM (~150 раз/с) и мешал превью файлов и волне диктовки.
+  - CSS переопределял `display`, `overflow`, `height`, `visibility` у `.input-area-container`, превью файлов и `butterfly-wave-view`.
+  - `display: block !important` на `code-block` и `response-element` ломал нативную раскладку блоков.
+  - `innerHTML` на странице Gemini блокируется Trusted Types; иконки кнопки собирать через DOM.
+  - Хоткей по `event.key` ломается на русской раскладке; использовать `event.code === "KeyW"`.
+- `MutationObserver` держать лёгким и идемпотентным: один `#gemini-wide-mode-toggle`, без дублей, ранний выход если кнопка уже на месте.
+- Любую новую фичу проверять в светлой и тёмной теме, в новом чате и с открытым/закрытым сайдбаром.

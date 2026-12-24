@@ -1,0 +1,157 @@
+/* Toggle button only. Native Gemini UI is untouched in default mode. */
+#gemini-wide-mode-toggle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--lumi-sys-color--on-surface, var(--gem-sys-color--on-surface, currentColor));
+  cursor: pointer;
+  appearance: none;
+}
+
+#gemini-wide-mode-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+#gemini-wide-mode-toggle:hover,
+#gemini-wide-mode-toggle:focus-visible {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  outline: none;
+}
+
+html[data-gemini-wide-mode="blocks"] #gemini-wide-mode-toggle,
+html[data-gemini-wide-mode="full"] #gemini-wide-mode-toggle {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+html[data-gemini-wide-mode="blocks"] #gemini-wide-mode-toggle:hover,
+html[data-gemini-wide-mode="full"] #gemini-wide-mode-toggle:hover,
+html[data-gemini-wide-mode="blocks"] #gemini-wide-mode-toggle:focus-visible,
+html[data-gemini-wide-mode="full"] #gemini-wide-mode-toggle:focus-visible {
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+/* Wide chat column: 96% of the current work area, including sidebar changes. */
+html[data-gemini-wide-mode="blocks"] .conversation-container,
+html[data-gemini-wide-mode="full"] .conversation-container {
+  box-sizing: border-box !important;
+  width: 96% !important;
+  max-width: 96% !important;
+  margin-inline: auto !important;
+}
+
+/* blocks: readable text, query and input stay ~760px */
+html[data-gemini-wide-mode="blocks"] .conversation-container user-query,
+html[data-gemini-wide-mode="blocks"] .conversation-container .response-container-footer,
+html[data-gemini-wide-mode="blocks"] .conversation-container message-actions {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: min(760px, 100%) !important;
+  margin-inline: auto !important;
+}
+
+html[data-gemini-wide-mode="blocks"] .markdown.markdown-main-panel :is(p, h1, h2, h3, h4, h5, h6, blockquote, hr, dl):not(:is(table *, pre *, code-block *, .code-block *, table-block *)) {
+  box-sizing: border-box !important;
+  max-width: min(760px, 100%) !important;
+  margin-inline: auto !important;
+}
+
+html[data-gemini-wide-mode="blocks"] .markdown.markdown-main-panel :is(ul, ol, li):not(:has(code-block, table-block, table, response-element, pre)) {
+  box-sizing: border-box !important;
+  max-width: min(760px, 100%) !important;
+  margin-inline: auto !important;
+}
+
+html[data-gemini-wide-mode="blocks"] .input-area-container {
+  box-sizing: border-box !important;
+  width: min(760px, 96%) !important;
+  max-width: min(760px, 96%) !important;
+}
+
+/* Wide response blocks fill the conversation column. Native overflow stays intact. */
+html[data-gemini-wide-mode="blocks"] .markdown.markdown-main-panel :is(
+    response-element,
+    table-block,
+    compare-table,
+    table,
+    code-block,
+    .code-block,
+    pre,
+    iframe,
+    canvas,
+    mermaid,
+    .mermaid-card,
+    .horizontal-scroll-wrapper,
+    .table-block-component,
+    .table-content-wrapper,
+    .table-content
+  ),
+html[data-gemini-wide-mode="full"] .markdown.markdown-main-panel :is(
+    response-element,
+    table-block,
+    compare-table,
+    table,
+    code-block,
+    .code-block,
+    pre,
+    iframe,
+    canvas,
+    mermaid,
+    .mermaid-card,
+    .horizontal-scroll-wrapper,
+    .table-block-component,
+    .table-content-wrapper,
+    .table-content
+  ) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+html[data-gemini-wide-mode="blocks"] .markdown.markdown-main-panel .table-content,
+html[data-gemini-wide-mode="full"] .markdown.markdown-main-panel .table-content,
+html[data-gemini-wide-mode="blocks"] .markdown.markdown-main-panel .horizontal-scroll-wrapper:has(table, table-block),
+html[data-gemini-wide-mode="full"] .markdown.markdown-main-panel .horizontal-scroll-wrapper:has(table, table-block) {
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+}
+
+html[data-gemini-wide-mode="blocks"] .markdown.markdown-main-panel table,
+html[data-gemini-wide-mode="full"] .markdown.markdown-main-panel table {
+  margin-inline: 0 !important;
+}
+
+html[data-gemini-wide-mode="blocks"] .markdown.markdown-main-panel :is(ul, ol, li):has(code-block, table-block, table, response-element, pre) {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+/* full: text, query, blocks and input use the 96% column */
+html[data-gemini-wide-mode="full"] .conversation-container user-query,
+html[data-gemini-wide-mode="full"] .conversation-container .response-container-footer,
+html[data-gemini-wide-mode="full"] .conversation-container message-actions,
+html[data-gemini-wide-mode="full"] .markdown.markdown-main-panel > *,
+html[data-gemini-wide-mode="full"] .markdown.markdown-main-panel :is(p, h1, h2, h3, h4, h5, h6, blockquote, hr, ul, ol, li, dl) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+html[data-gemini-wide-mode="full"] .input-area-container {
+  box-sizing: border-box !important;
+  width: 96% !important;
+  max-width: 96% !important;
+}
